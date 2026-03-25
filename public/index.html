@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Email Converter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        label {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        textarea {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            min-height: 220px;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .word-count {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .tone-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+        }
+
+        .tone-btn {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .tone-btn:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+        }
+
+        .tone-btn.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+
+        .tone-label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .tone-desc {
+            display: block;
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .convert-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .convert-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .convert-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .convert-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .output-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .output-header h2 {
+            font-size: 0.95rem;
+            color: #333;
+        }
+
+        .copy-btn {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            border-color: #667eea;
+            background: #f9f9f9;
+        }
+
+        .copy-btn.copied {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .output-area {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 12px;
+            min-height: 220px;
+            background: #fafafa;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #333;
+        }
+
+        .empty-state {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            color: #d32f2f;
+            background: #ffebee;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .success-message {
+            color: #388e3c;
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #388e3c;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        function EmailConverter() {
+            const [inputText, setInputText] = useState('');
+            const [outputText, setOutputText] = useState('');
+            const [selectedTone, setSelectedTone] = useState('professional');
+            const [loading, setLoading] = useState(false);
+            const [copied, setCopied] = useState(false);
+            const [error, setError] = useState('');
+
+            const tones = {
+                professional: {
+                    label: 'Professional',
+                    description: 'Formal, polished'
+                },
+                friendly: {
+                    label: 'Friendly',
+                    description: 'Warm, conversational'
+                },
+                persuasive: {
+                    label: 'Persuasive',
+                    description: 'Compelling, action-oriented'
+                },
+                concise: {
+                    label: 'Concise',
+                    description: 'Brief, clear'
+                },
+                formal: {
+                    label: 'Formal',
+                    description: 'Highly respectful'
+                }
+            };
+
+            const handleConvert = async () => {
+                if (!inputText.trim()) return;
+
+                setLoading(true);
+                setError('');
+                try {
+                    const response = await fetch('/api/convert', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            text: inputText,
+                            tone: selectedTone
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        setError(data.error || 'Failed to convert email');
+                        setOutputText('');
+                    } else {
+                        setOutputText(data.email);
+                        setError('');
+                    }
+                } catch (err) {
+                    setError('Error: ' + err.message);
+                    setOutputText('');
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleCopy = () => {
+                navigator.clipboard.writeText(outputText);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            const inputWordCount = inputText.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const outputWordCount = outputText.trim().split(/\s+/).filter(w => w.length > 0).length;
+
+            return (
+                <div className="container">
+                    <div className="header">
+                        <h1>✨ Professional Email Converter</h1>
+                        <p>Transform your casual text into polished emails</p>
+                        <div className="feature-badge">5 writing styles • AI-powered</div>
+                    </div>
+
+                    <div className="content">
+                        {/* Input Column */}
+                        <div className="column">
+                            <div className="form-group">
+                                <label>Your Draft</label>
+                                <textarea
+                                    value={inputText}
+                                    onChange={(e) => setInputText(e.target.value)}
+                                    placeholder="Paste or type your message here..."
+                                />
+                                <span className="word-count">{inputWordCount} words</span>
+                            </div>
+
+                            <div className="form-group">
+                                <label>Email Tone</label>
+                                <div className="tone-selector">
+                                    {Object.entries(tones).map(([key, tone]) => (
+                                        <button
+                                            key={key}
+                                            className={`tone-btn ${selectedTone === key ? 'active' : ''}`}
+                                            onClick={() => setSelectedTone(key)}
+                                        >
+                                            <span className="tone-label">{tone.label}</span>
+                                            <span className="tone-desc">{tone.description}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <button
+                                className="convert-btn"
+                                onClick={handleConvert}
+                                disabled={!inputText.trim() || loading}
+                            >
+                                {loading ? (
+                                    <>
+                                        <span className="spinner"></span>
+                                        Converting...
+                                    </>
+                                ) : (
+                                    '✨ Convert to Email'
+                                )}
+                            </button>
+                        </div>
+
+                        {/* Output Column */}
+                        <div className="column">
+                            {error && <div className="error-message">{error}</div>}
+
+                            <div className="output-section">
+                                <div className="output-header">
+                                    <h2>Your Email</h2>
+                                    {outputText && (
+                                        <button
+                                            className={`copy-btn ${copied ? 'copied' : ''}`}
+                                            onClick={handleCopy}
+                                        >
+                                            {copied ? '✓ Copied!' : '📋 Copy'}
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="output-area">
+                                    {outputText ? outputText : <div className="empty-state">Your converted email will appear here</div>}
+                                </div>
+                                {outputText && (
+                                    <span className="word-count">{outputWordCount} words • {inputWordCount > 0 ? Math.round((outputWordCount / inputWordCount - 1) * 100) : 0}% change</span>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        ReactDOM.render(<EmailConverter />, document.getElementById('root'));
+    </script>
+</body>
+</html>

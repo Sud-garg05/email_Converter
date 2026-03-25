@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Email Converter - Groq Powered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #fafafa;
+            color: #1a1a1a;
+        }
+
+        body.dark-mode {
+            background: #121212;
+            color: #e0e0e0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        body.dark-mode .header p {
+            color: #999;
+        }
+
+        /* Setup Card */
+        .setup-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .setup-card {
+            background: #1e1e1e;
+            border-color: #333;
+        }
+
+        .setup-title {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .setup-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .setup-subtitle {
+            color: #999;
+        }
+
+        .step {
+            margin-bottom: 1.5rem;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #0066cc;
+            color: white;
+            border-radius: 50%;
+            font-weight: 500;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+
+        .step-title {
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .step-desc {
+            font-size: 13px;
+            color: #666;
+            margin-left: 38px;
+            margin-top: -6px;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .step-desc {
+            color: #999;
+        }
+
+        .step-desc a {
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .code-snippet {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            margin-left: 38px;
+            margin-top: 6px;
+            overflow-x: auto;
+        }
+
+        body.dark-mode .code-snippet {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .key-input {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            width: 100%;
+            margin-left: 38px;
+            margin-top: 8px;
+            background: white;
+            color: #1a1a1a;
+        }
+
+        body.dark-mode .key-input {
+            background: #2a2a2a;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+
+        .key-input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .submit-btn, .convert-btn {
+            background: #0066cc;
+            color: white;
+            border: 1px solid #0066cc;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.2s;
+            margin-left: 38px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover, .convert-btn:hover {
+            background: #0052a3;
+            border-color: #0052a3;
+        }
+
+        .submit-btn:active, .convert-btn:active {
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            color: #c62828;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-left: 38px;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        body.dark-mode .error-msg {
+            background: #3e2723;
+            border-color: #d32f2f;
+            color: #ff8a80;
+        }
+
+        .features {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            margin-top: 2rem;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .features {
+            background: #1b5e20;
+            border-color: #4caf50;
+            color: #81c784;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .check {
+            font-weight: bold;
+        }
+
+        /* Main Editor */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 1.5rem;
+        }
+
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .editor-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .recipient-input, .text-area {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            background: white;
+            color: #1a1a1a;
+        }
+
+        body.dark-mode .recipient-input, 
+        body.dark-mode .text-area {
+            background: #2a2a2a;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+
+        .recipient-input:focus, .text-area:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .text-area {
+            resize: vertical;
+            min-height: 200px;
+        }
+
+        .word-count {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .tone-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .tone-btn {
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .tone-btn {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .tone-btn:hover {
+            border-color: #0066cc;
+        }
+
+        .tone-btn.active {
+            background: #0066cc;
+            border-color: #0066cc;
+            color: white;
+        }
+
+        .tone-label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .tone-desc {
+            display: block;
+            font-size: 11px;
+            opacity: 0.7;
+        }
+
+        .output-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .output-header h2 {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            margin: 0;
+        }
+
+        body.dark-mode .output-header h2 {
+            color: #999;
+        }
+
+        .copy-btn {
+            background: transparent;
+            border: 1px solid #e0e0e0;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #666;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .copy-btn {
+            border-color: #444;
+            color: #999;
+        }
+
+        .copy-btn:hover {
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+
+        .copy-btn.copied {
+            color: #4caf50;
+            border-color: #4caf50;
+        }
+
+        .output-area {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            min-height: 200px;
+            background: white;
+            color: #1a1a1a;
+            line-height: 1.6;
+            font-size: 14px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        body.dark-mode .output-area {
+            background: #2a2a2a;
+            border-color: #444;
+            color: #e0e0e0;
+        }
+
+        .empty-state {
+            color: #999;
+            font-style: italic;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .sidebar {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1rem;
+            background: #f5f5f5;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        body.dark-mode .sidebar {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .sidebar-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-size: 14px;
+            color: #1a1a1a;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        body.dark-mode .sidebar-header {
+            color: #e0e0e0;
+        }
+
+        .history-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 12px;
+        }
+
+        body.dark-mode .history-item {
+            background: #1e1e1e;
+            border-color: #444;
+        }
+
+        .history-item:hover {
+            border-color: #0066cc;
+        }
+
+        .history-item.selected {
+            border-color: #0066cc;
+            background: #e3f2fd;
+        }
+
+        body.dark-mode .history-item.selected {
+            background: #1a237e;
+        }
+
+        .history-tone {
+            font-weight: 500;
+            color: #1a1a1a;
+            margin-bottom: 2px;
+        }
+
+        body.dark-mode .history-tone {
+            color: #e0e0e0;
+        }
+
+        .history-recipient {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        body.dark-mode .history-recipient {
+            color: #999;
+        }
+
+        .history-time {
+            font-size: 10px;
+            color: #999;
+        }
+
+        .clear-btn, .change-key-btn {
+            width: 100%;
+            background: transparent;
+            border: 1px solid #e0e0e0;
+            color: #666;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 0.5rem;
+        }
+
+        body.dark-mode .clear-btn,
+        body.dark-mode .change-key-btn {
+            border-color: #444;
+            color: #999;
+        }
+
+        .clear-btn:hover, .change-key-btn:hover {
+            border-color: #0066cc;
+            color: #0066cc;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #0066cc;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .error-banner {
+            background: #ffebee;
+            border: 1px solid #ef5350;
+            color: #c62828;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            grid-column: 1 / -1;
+        }
+
+        body.dark-mode .error-banner {
+            background: #3e2723;
+            border-color: #d32f2f;
+            color: #ff8a80;
+        }
+
+        .context-badge {
+            background: #0066cc;
+            border: 1px solid #0066cc;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 12px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .close-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        body.dark-mode .theme-toggle {
+            background: #2a2a2a;
+            border-color: #444;
+        }
+
+        .theme-toggle:hover {
+            border-color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [apiKey, setApiKey] = useState('');
+            const [apiKeySet, setApiKeySet] = useState(false);
+            const [showApiSetup, setShowApiSetup] = useState(true);
+            const [inputText, setInputText] = useState('');
+            const [outputText, setOutputText] = useState('');
+            const [selectedTone, setSelectedTone] = useState('professional');
+            const [loading, setLoading] = useState(false);
+            const [copied, setCopied] = useState(false);
+            const [conversationHistory, setConversationHistory] = useState([]);
+            const [showHistory, setShowHistory] = useState(false);
+            const [selectedContext, setSelectedContext] = useState(null);
+            const [recipient, setRecipient] = useState('');
+            const [errorMsg, setErrorMsg] = useState('');
+
+            const tones = {
+                professional: { label: 'Professional', description: 'Formal, polished' },
+                friendly: { label: 'Friendly', description: 'Warm, approachable' },
+                persuasive: { label: 'Persuasive', description: 'Compelling' },
+                concise: { label: 'Concise', description: 'Brief, clear' },
+                formal: { label: 'Formal', description: 'Highly structured' }
+            };
+
+            useEffect(() => {
+                const savedKey = localStorage.getItem('groq_api_key');
+                if (savedKey) {
+                    setApiKey(savedKey);
+                    setApiKeySet(true);
+                    setShowApiSetup(false);
+                }
+
+                const savedHistory = localStorage.getItem('groq_email_history');
+                if (savedHistory) {
+                    setConversationHistory(JSON.parse(savedHistory));
+                }
+            }, []);
+
+            const handleApiKeySubmit = () => {
+                if (apiKey.trim().length > 10) {
+                    localStorage.setItem('groq_api_key', apiKey);
+                    setApiKeySet(true);
+                    setShowApiSetup(false);
+                    setErrorMsg('');
+                } else {
+                    setErrorMsg('Please enter a valid API key');
+                }
+            };
+
+            const saveToHistory = (newEntry) => {
+                const updated = [newEntry, ...conversationHistory].slice(0, 10);
+                setConversationHistory(updated);
+                localStorage.setItem('groq_email_history', JSON.stringify(updated));
+            };
+
+            const buildContextPrompt = () => {
+                if (!selectedContext) return '';
+                const context = conversationHistory[selectedContext];
+                return `\n\n[REFERENCE]: In a previous email to "${context.recipient || 'recipient'}", I used a ${context.tone} tone. Here's how I started that email for reference on style:\n"${context.output.substring(0, 150)}..."\n\nMaintain similar style and professionalism level.`;
+            };
+
+            const handleConvert = async () => {
+                if (!inputText.trim()) return;
+
+                setLoading(true);
+                setErrorMsg('');
+
+                try {
+                    const toneDescriptions = {
+                        professional: 'professional and business-appropriate',
+                        friendly: 'warm and conversational',
+                        persuasive: 'compelling and action-oriented',
+                        concise: 'brief and clear',
+                        formal: 'highly formal and respectful'
+                    };
+
+                    const contextPrompt = buildContextPrompt();
+
+                    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${apiKey}`,
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            model: 'openai/gpt-oss-120b',
+                            messages: [
+                                {
+                                    role: 'user',
+                                    content: `Convert the following text into a ${toneDescriptions[selectedTone]} email. Return ONLY the email body, no preamble. Keep the core message but improve clarity, grammar, and tone.${contextPrompt}
+
+Text: ${inputText}`
+                                }
+                            ],
+                            max_tokens: 1000,
+                            temperature: 0.7
+                        })
+                    });
+
+                    if (!response.ok) {
+                        const error = await response.json();
+                        setErrorMsg(error.error?.message || 'Error calling Groq API');
+                        setLoading(false);
+                        return;
+                    }
+
+                    const data = await response.json();
+                    const emailContent = data.choices[0]?.message?.content || '';
+                    setOutputText(emailContent);
+
+                    const entry = {
+                        id: Date.now(),
+                        tone: selectedTone,
+                        recipient: recipient || 'Unspecified',
+                        input: inputText.substring(0, 100),
+                        output: emailContent,
+                        timestamp: new Date().toLocaleString()
+                    };
+                    saveToHistory(entry);
+                    setSelectedContext(null);
+                } catch (error) {
+                    setErrorMsg(`Error: ${error.message}. Check your API key and try again.`);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleCopy = () => {
+                navigator.clipboard.writeText(outputText);
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+            };
+
+            const clearHistory = () => {
+                setConversationHistory([]);
+                localStorage.removeItem('groq_email_history');
+            };
+
+            const useHistoryAsTemplate = (index) => {
+                const entry = conversationHistory[index];
+                setSelectedTone(entry.tone);
+                setRecipient(entry.recipient);
+                setSelectedContext(index);
+                setShowHistory(false);
+            };
+
+            const inputWordCount = inputText.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const outputWordCount = outputText.trim().split(/\s+/).filter(w => w.length > 0).length;
+
+            if (showApiSetup && !apiKeySet) {
+                return (
+                    <div className="container">
+                        <div className="setup-card">
+                            <h1 className="setup-title">Setup Groq API</h1>
+                            <p className="setup-subtitle">Get your free API key and start converting emails instantly with lightning-fast speed.</p>
+
+                            <div className="step">
+                                <div className="step-title">
+                                    <span className="step-num">1</span>
+                                    Get your free API key
+                                </div>
+                                <div className="step-desc">
+                                    Visit <a href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">console.groq.com/keys</a> (no credit card needed)
+                                </div>
+                                <div className="step-desc" style={{ marginTop: '8px', fontStyle: 'italic' }}>
+                                    Takes 2 minutes. Sign up with Google, GitHub, or email.
+                                </div>
+                            </div>
+
+                            <div className="step">
+                                <div className="step-title">
+                                    <span className="step-num">2</span>
+                                    Copy your API key
+                                </div>
+                                <div className="step-desc">
+                                    Look for "API Keys" section and click "Create New API Key"
+                                </div>
+                            </div>
+
+                            <div className="step">
+                                <div className="step-title">
+                                    <span className="step-num">3</span>
+                                    Paste it below
+                                </div>
+                                <input
+                                    type="password"
+                                    className="key-input"
+                                    value={apiKey}
+                                    onChange={(e) => setApiKey(e.target.value)}
+                                    placeholder="gsk_..."
+                                    onKeyPress={(e) => e.key === 'Enter' && handleApiKeySubmit()}
+                                />
+                                {errorMsg && <div className="error-msg">⚠️ {errorMsg}</div>}
+                                <button className="submit-btn" onClick={handleApiKeySubmit}>
+                                    Start Converting
+                                </button>
+                            </div>
+
+                            <div className="features">
+                                <div className="feature-item">
+                                    <span className="check">✓</span> 30 requests/minute free (no charges)
+                                </div>
+                                <div className="feature-item">
+                                    <span className="check">✓</span> Response time: &lt;1 second
+                                </div>
+                                <div className="feature-item">
+                                    <span className="check">✓</span> Context-aware email conversion
+                                </div>
+                                <div className="feature-item">
+                                    <span className="check">✓</span> Persistent email history
+                                </div>
+                                <div className="feature-item">
+                                    <span className="check">✓</span> Never expires (truly free)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="container">
+                    {errorMsg && (
+                        <div className="error-banner">
+                            ⚠️ {errorMsg}
+                        </div>
+                    )}
+
+                    <div className="header">
+                        <h1>Professional Email Converter</h1>
+                        <p>Powered by Scorpion AI ⚡ Ultra-fast conversion with smart context awareness</p>
+                    </div>
+
+                    <div className="main-container">
+                        <div className="editor-container">
+                            <div className="column">
+                                <div>
+                                    <label>Recipient (optional)</label>
+                                    <input
+                                        type="text"
+                                        className="recipient-input"
+                                        value={recipient}
+                                        onChange={(e) => setRecipient(e.target.value)}
+                                        placeholder="e.g., John, Manager, Client"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label>Your Draft</label>
+                                    <textarea
+                                        className="text-area"
+                                        value={inputText}
+                                        onChange={(e) => setInputText(e.target.value)}
+                                        placeholder="Paste or type your message here..."
+                                    />
+                                    <div style={{ marginTop: '0.5rem' }}>
+                                        <span className="word-count">{inputWordCount} words</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label>Email Tone</label>
+                                    <div className="tone-selector">
+                                        {Object.entries(tones).map(([key, tone]) => (
+                                            <button
+                                                key={key}
+                                                className={`tone-btn ${selectedTone === key ? 'active' : ''}`}
+                                                onClick={() => setSelectedTone(key)}
+                                            >
+                                                <span className="tone-label">{tone.label}</span>
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {selectedContext !== null && (
+                                    <div className="context-badge">
+                                        <span>Using context from previous email</span>
+                                        <button
+                                            className="close-btn"
+                                            onClick={() => setSelectedContext(null)}
+                                        >
+                                            ✕
+                                        </button>
+                                    </div>
+                                )}
+
+                                <button
+                                    className="convert-btn"
+                                    onClick={handleConvert}
+                                    disabled={!inputText.trim() || loading}
+                                >
+                                    {loading ? (
+                                        <>
+                                            <span className="spinner">⚡</span> Converting...
+                                        </>
+                                    ) : (
+                                        '⚡ Convert to Email'
+                                    )}
+                                </button>
+                            </div>
+
+                            <div className="column">
+                                <div>
+                                    <div className="output-header">
+                                        <h2>Your Email</h2>
+                                        {outputText && (
+                                            <button className={`copy-btn ${copied ? 'copied' : ''}`} onClick={handleCopy}>
+                                                {copied ? '✓ Copied!' : '📋 Copy'}
+                                            </button>
+                                        )}
+                                    </div>
+                                    <div className="output-area">
+                                        {outputText ? outputText : <div className="empty-state">Your converted email will appear here</div>}
+                                    </div>
+                                    {outputText && (
+                                        <div style={{ marginTop: '0.5rem' }}>
+                                            <span className="word-count">{outputWordCount} words</span>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="sidebar">
+                            <button
+                                className="sidebar-header"
+                                onClick={() => setShowHistory(!showHistory)}
+                            >
+                                📧 Previous Emails
+                                {conversationHistory.length > 0 && <span className="badge">{conversationHistory.length}</span>}
+                            </button>
+
+                            {showHistory && conversationHistory.length > 0 ? (
+                                <>
+                                    <div style={{ maxHeight: '400px', overflowY: 'auto', marginBottom: '1rem' }}>
+                                        {conversationHistory.map((entry, idx) => (
+                                            <div
+                                                key={entry.id}
+                                                className={`history-item ${selectedContext === idx ? 'selected' : ''}`}
+                                                onClick={() => useHistoryAsTemplate(idx)}
+                                            >
+                                                <div className="history-tone">{tones[entry.tone]?.label}</div>
+                                                <div className="history-recipient">
+                                                    To: {entry.recipient}
+                                                </div>
+                                                <div className="history-time">
+                                                    {entry.timestamp}
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                    <button className="clear-btn" onClick={clearHistory}>
+                                        Clear history
+                                    </button>
+                                </>
+                            ) : showHistory && conversationHistory.length === 0 ? (
+                                <div style={{ fontSize: '12px', color: '#999', textAlign: 'center', padding: '1rem 0' }}>
+                                    No previous emails yet
+                                </div>
+                            ) : null}
+
+                            <button className="change-key-btn" onClick={() => { setShowApiSetup(true); setApiKeySet(false); }}>
+                                🔑 Change API Key
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+        }
+
+        // Load theme preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
